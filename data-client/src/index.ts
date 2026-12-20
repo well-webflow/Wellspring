@@ -28,16 +28,18 @@ interface SitesResponse {
 const SCOPES = ['sites:read', 'pages:read', 'authorized_user:read', 'custom_code:read', 'custom_code:write'].join(' ');
 
 // Update src/releases.ts first, then bump this and the hash, then deploy the worker, then publish the extension.
-const WATERFALL_VERSION = '1.7.0';
+const WATERFALL_VERSION = '1.7.2';
 
 export const WELL_WATERFALL = {
 	displayName: 'Well Waterfall',
 	version: WATERFALL_VERSION,
 	hostedLocation: `https://cdn.jsdelivr.net/npm/well-waterfall@${WATERFALL_VERSION}/dist/well-waterfall.umd.js`,
-	// SHA-256 of dist/well-waterfall.umd.js in the published tarball for the version above.
+	// SHA-384 SRI of dist/well-waterfall.umd.js in the published tarball for the version above.
+	// sha384 rather than sha256: App Review Preflight checked sha384 against the served bytes but
+	// kept reporting a correct sha256 as a mismatch, and Webflow's own webflow.js uses sha384.
 	// Recompute on every bump: npm pack well-waterfall@<version>, then
-	// openssl dgst -sha256 -binary dist/well-waterfall.umd.js | openssl base64 -A
-	integrityHash: 'sha256-MUWtfaebD5WickUp5UnX4YsBuN45IBeQWcEM+fAwF2Q=',
+	// openssl dgst -sha384 -binary dist/well-waterfall.umd.js | openssl base64 -A
+	integrityHash: 'sha384-joIh1nxSXG1F1W5SrF/gmHKeaHsnk0juhR1T3pC782BRG654zX/VV/Di9F2tb5xF',
 	location: 'footer' as const,
 };
 

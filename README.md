@@ -95,10 +95,10 @@ npx wrangler d1 execute wellspring --remote --file=./migrations/0001_oauth_state
 ## Releasing a new Waterfall version
 
 1. Add the release to `data-client/src/releases.ts`.
-2. Bump `WATERFALL_VERSION` in `data-client/src/index.ts` and recompute `integrityHash`:
+2. Bump `WATERFALL_VERSION` in `data-client/src/index.ts` and recompute `integrityHash` (the output, prefixed with `sha384-`):
    ```bash
    npm pack well-waterfall@<version>
-   openssl dgst -sha256 -binary dist/well-waterfall.umd.js | openssl base64 -A
+   openssl dgst -sha384 -binary dist/well-waterfall.umd.js | openssl base64 -A
    ```
 3. `npm run deploy` the Worker.
 4. Rebuild and submit the extension as an App update if its bundle changed.

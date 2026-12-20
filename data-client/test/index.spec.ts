@@ -128,7 +128,18 @@ describe('status', () => {
 		const body = await statusWithVersion('1.5.1');
 
 		expect(body).toMatchObject({ installed: true, installedVersion: '1.5.1', updateKind: 'breaking' });
-		expect(body.updateReleases).toMatchObject([{ version: '1.7.0', breaking: true }]);
+		expect(body.updateReleases).toMatchObject([{ version: '1.7.2' }, { version: '1.7.1' }, { version: '1.7.0', breaking: true }]);
+	});
+
+	it('reports a routine update from 1.7.0', async () => {
+		// 1.7.1 changes how the stylesheet loads and 1.7.2 only the pin's hash, not any attribute
+		// or default, so a site already past the rename updates without a breaking warning.
+		const body = await statusWithVersion('1.7.0');
+
+		expect(body).toMatchObject({ installed: true, installedVersion: '1.7.0', updateKind: 'routine' });
+		const releases = body.updateReleases as Array<{ version: string; breaking?: boolean }>;
+		expect(releases.map((r) => r.version)).toEqual(['1.7.2', '1.7.1']);
+		expect(releases.some((r) => r.breaking)).toBe(false);
 	});
 
 	// The kind and the list come from the release history, so these cover the logic against
