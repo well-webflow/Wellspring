@@ -10,6 +10,10 @@ export default defineConfig({
   lastUpdated: true,
 
   themeConfig: {
+    // The logo carries the Wellspring wordmark, so the text title would repeat it.
+    logo: '/wellspring-logo.webp',
+    siteTitle: false,
+
     nav: [
       { text: 'Waterfall', link: '/waterfall/' },
       { text: 'heywellspring.com', link: 'https://heywellspring.com' },
@@ -19,7 +23,13 @@ export default defineConfig({
       '/waterfall/': [
         {
           text: 'Waterfall',
-          items: [{ text: 'Overview', link: '/waterfall/' }],
+          items: [
+            { text: 'Overview', link: '/waterfall/' },
+            { text: 'Create', link: '/waterfall/create' },
+            { text: 'Edit', link: '/waterfall/edit' },
+            { text: 'Troubleshooting', link: '/waterfall/troubleshooting' },
+            { text: 'Advanced', link: '/waterfall/advanced' },
+          ],
         },
       ],
     },

@@ -1,0 +1,6 @@
+/* The nav logo is the full Wellspring lockup (wordmark included), not a square icon, so the
+   theme's default 24px leaves it too small to read. 30px in a 64px bar still clears the
+   surrounding controls. Aspect ratio is ~4.8:1, so this renders about 144px wide. */
+.VPNavBarTitle .logo {
+  height: 30px;
+}
