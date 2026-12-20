@@ -222,6 +222,56 @@ describe('install', () => {
 		expect(await res.json()).toMatchObject({ ok: true, scriptId: 'well_waterfall' });
 	});
 
+	it('refuses a registration made with a different integrity hash than the pin', async () => {
+		// Webflow can't overwrite or delete a registration, so a hash changed after the version
+		// was first registered on a site would otherwise go out as the old one, silently.
+		resolveOk();
+		webflow()
+			.intercept({ path: `/v2/sites/${SITE}/registered_scripts` })
+			.reply(200, {
+				registeredScripts: [
+					{
+						id: 'well_waterfall',
+						displayName: WELL_WATERFALL.displayName,
+						version: WELL_WATERFALL.version,
+						hostedLocation: WELL_WATERFALL.hostedLocation,
+						integrityHash: 'sha256-an-older-hash-for-the-same-version',
+					},
+				],
+			});
+
+		const res = await request(`/sites/${SITE}/install-waterfall`, 'POST');
+
+		expect(res.status).toBe(409);
+		// No custom_code call was intercepted, so reaching applyScript would have failed the request
+	});
+
+	it('uses a registration whose hash and location match the pin', async () => {
+		resolveOk();
+		webflow()
+			.intercept({ path: `/v2/sites/${SITE}/registered_scripts` })
+			.reply(200, {
+				registeredScripts: [
+					{
+						id: 'well_waterfall',
+						displayName: WELL_WATERFALL.displayName,
+						version: WELL_WATERFALL.version,
+						hostedLocation: WELL_WATERFALL.hostedLocation,
+						integrityHash: WELL_WATERFALL.integrityHash,
+					},
+				],
+			});
+		webflow().intercept({ path: `/v2/sites/${SITE}/custom_code` }).reply(200, { scripts: [] });
+		webflow().intercept({ path: `/v2/sites/${SITE}/custom_code`, method: 'PUT' }).reply(200, {});
+		webflow()
+			.intercept({ path: `/v2/sites/${SITE}/custom_code` })
+			.reply(200, { scripts: [{ id: 'well_waterfall', location: 'footer', version: WELL_WATERFALL.version }] });
+
+		const res = await request(`/sites/${SITE}/install-waterfall`, 'POST');
+
+		expect(await res.json()).toMatchObject({ ok: true, scriptId: 'well_waterfall' });
+	});
+
 	it('still fails when registration fails and nothing is there', async () => {
 		resolveOk();
 		webflow().intercept({ path: `/v2/sites/${SITE}/registered_scripts` }).reply(200, { registeredScripts: [] });

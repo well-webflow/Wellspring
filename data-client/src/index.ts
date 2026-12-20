@@ -4,7 +4,15 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import type { AppEnv } from './types';
 import { requireDesignerAuth } from './auth';
 import { getToken, saveInstall, saveState, consumeState, deleteInstall, OAUTH_STATE_TTL_MS, type OAuthFlow } from './db';
-import { ensureScriptRegistered, applyScript, getAppliedScripts, WebflowError, TokenRevokedError, removeScriptEverywhere } from './webflow';
+import {
+	ensureScriptRegistered,
+	applyScript,
+	getAppliedScripts,
+	WebflowError,
+	TokenRevokedError,
+	StaleRegistrationError,
+	removeScriptEverywhere,
+} from './webflow';
 import { RELEASES, describeUpdate } from './releases';
 
 interface TokenResponse {
@@ -170,6 +178,12 @@ app.post('/sites/:siteId/install-waterfall', async (c) => {
 			console.log(`Token revoked for site ${siteId} during install, cleaning up`);
 			await deleteInstall(c.env, siteId);
 			return c.json({ error: 'Authorization has been revoked. Please re-authorize.' }, 401);
+		}
+
+		if (err instanceof StaleRegistrationError) {
+			// Nothing was applied. Only a new Waterfall version (a new registration) gets past this.
+			console.error(`Install refused for site ${siteId}: ${err.message}`);
+			return c.json({ error: 'This Waterfall version was registered on the site with a different integrity hash. Pin a new version.' }, 409);
 		}
 
 		if (err instanceof WebflowError) {

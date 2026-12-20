@@ -17,6 +17,25 @@ export class TokenRevokedError extends Error {
 	}
 }
 
+/**
+ * The site already has this displayName + version registered, but with a different integrity
+ * hash or URL than the pin. Webflow cannot update or delete a registration, so applying it would
+ * put the old hash on the page while the Worker believes it pinned the new one. The fix is a new
+ * version, not a retry.
+ */
+export class StaleRegistrationError extends Error {
+	constructor(
+		public registered: { integrityHash?: string; hostedLocation?: string },
+		public pinned: { integrityHash: string; hostedLocation: string },
+	) {
+		super(
+			`Registered script differs from the pin: integrity ${registered.integrityHash} vs ${pinned.integrityHash}, ` +
+				`location ${registered.hostedLocation} vs ${pinned.hostedLocation}`,
+		);
+		this.name = 'StaleRegistrationError';
+	}
+}
+
 async function wf<T>(token: string, path: string, init: RequestInit = {}): Promise<T> {
 	const res = await fetch(`${API}${path}`, {
 		...init,
@@ -90,8 +109,18 @@ interface RegisterOptions {
 export async function ensureScriptRegistered(token: string, siteId: string, opts: RegisterOptions): Promise<RegisteredScript> {
 	const matches = (s: RegisteredScript) => s.displayName === opts.displayName && s.version === opts.version;
 
+	// A registration can't be overwritten, so one made before the pin's hash or URL changed stays
+	// as it was. Using it would apply the old values silently; stop instead. A field the list
+	// leaves out is not treated as a difference.
+	const checkCurrent = (s: RegisteredScript): RegisteredScript => {
+		const staleHash = s.integrityHash !== undefined && s.integrityHash !== opts.integrityHash;
+		const staleLocation = s.hostedLocation !== undefined && s.hostedLocation !== opts.hostedLocation;
+		if (staleHash || staleLocation) throw new StaleRegistrationError(s, opts);
+		return s;
+	};
+
 	const existing = (await listRegisteredScripts(token, siteId)).find(matches);
-	if (existing) return existing;
+	if (existing) return checkCurrent(existing);
 
 	try {
 		return await wf<RegisteredScript>(token, `/sites/${siteId}/registered_scripts/hosted`, {
@@ -109,7 +138,7 @@ export async function ensureScriptRegistered(token: string, siteId: string, opts
 		// error: if the registration is there we lost a race, and anything else still throws.
 		if (err instanceof WebflowError) {
 			const found = (await listRegisteredScripts(token, siteId)).find(matches);
-			if (found) return found;
+			if (found) return checkCurrent(found);
 		}
 		throw err;
 	}
