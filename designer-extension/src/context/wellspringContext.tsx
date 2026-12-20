@@ -19,7 +19,7 @@ const approvedApps: WellflowApp[] = [
     id: 'waterfall',
     name: 'Waterfall',
     imageSrc: waterfallIcon,
-    helpUrl: 'https://heywellspring.com/apps/waterfall',
+    helpUrl: 'https://docs.heywellspring.com',
   },
 ];
 
