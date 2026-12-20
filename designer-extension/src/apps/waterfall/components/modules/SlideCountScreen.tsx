@@ -1,9 +1,9 @@
-import { faHashtag } from '@fortawesome/free-solid-svg-icons';
+import faHashtag from '../../../../icons/hashtag.svg?icon';
 import { convertElementToSlideCount, createSlideCount } from '../../lib/waterfallElements';
 import SelectedElement from '../../../../components/SelectedElement';
 import Card from '../../../../components/UI/Card';
 import { Heading } from '../../../../components/Typography';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Icon } from '../../../../components/UI/Icon';
 
 export default function SlideCountScreen() {
   return (
@@ -13,7 +13,7 @@ export default function SlideCountScreen() {
           Create
         </Heading>
         <Card onClick={createSlideCount} className="flex flex-col text-center">
-          <FontAwesomeIcon icon={faHashtag} className="mb-2 text-primary" size="1x" />
+          <Icon icon={faHashtag} className="mb-2 text-primary" size="1x" />
           Slide Count
         </Card>
       </div>
@@ -25,7 +25,7 @@ export default function SlideCountScreen() {
           <SelectedElement />
         </div>
         <Card onClick={convertElementToSlideCount} className="flex flex-col text-center">
-          <FontAwesomeIcon icon={faHashtag} className="mb-2 text-primary" size="1x" />
+          <Icon icon={faHashtag} className="mb-2 text-primary" size="1x" />
           Slide Count
         </Card>
       </div>

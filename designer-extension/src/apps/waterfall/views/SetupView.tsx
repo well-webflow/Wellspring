@@ -2,18 +2,16 @@ import { Heading, Paragraph } from '../../../components/Typography';
 import { ErrorBoundary } from '../../../components/ErrorBoundary';
 import Button from '../../../components/UI/Button';
 import { uninstallWaterfall } from '../../../lib/api';
-import {
-  faArrowUp,
-  faCheck,
-  faCircleInfo,
-  faLinkSlash,
-  faLock,
-  faSpinner,
-  faTrash,
-  faTriangleExclamation,
-  faUpload,
-} from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import faArrowUp from '../../../icons/arrow-up.svg?icon';
+import faCheck from '../../../icons/check.svg?icon';
+import faCircleInfo from '../../../icons/circle-info.svg?icon';
+import faLinkSlash from '../../../icons/link-slash.svg?icon';
+import faLock from '../../../icons/lock.svg?icon';
+import faSpinner from '../../../icons/spinner.svg?icon';
+import faTrash from '../../../icons/trash.svg?icon';
+import faTriangleExclamation from '../../../icons/triangle-exclamation.svg?icon';
+import faUpload from '../../../icons/upload.svg?icon';
+import { Icon } from '../../../components/UI/Icon';
 import { useState } from 'react';
 import { useWaterfallInstall } from '../hooks/useWaterfallInstall';
 import { usePendingPublish } from '../hooks/useWaterfallUpdate';
@@ -102,32 +100,32 @@ export default function SetupView() {
             </Heading>
             {isAuthorized === null ? (
               <div className="flex items-center gap-2 text-sm text-text2 bg-background5 p-3 rounded">
-                <FontAwesomeIcon icon={faSpinner} className="animate-spin" />
+                <Icon icon={faSpinner} className="animate-spin" />
                 Checking Authorization...
               </div>
             ) : !isAuthorized || !isCodeInstalled ? (
               <div className="flex items-center gap-2 text-sm text-red-400 bg-background5 p-3 rounded">
-                <FontAwesomeIcon icon={faCircleInfo} />
+                <Icon icon={faCircleInfo} />
                 Complete Setup
               </div>
             ) : updateKind === 'breaking' ? (
               <div className="flex items-center gap-2 text-sm text-red-400 bg-background5 p-3 rounded">
-                <FontAwesomeIcon icon={faTriangleExclamation} />
+                <Icon icon={faTriangleExclamation} />
                 Update needs review
               </div>
             ) : updateKind === 'routine' ? (
               <div className="flex items-center gap-2 text-sm text-primary bg-background5 p-3 rounded">
-                <FontAwesomeIcon icon={faArrowUp} />
+                <Icon icon={faArrowUp} />
                 Update available
               </div>
             ) : pendingPublish ? (
               <div className="flex items-center gap-2 text-sm text-primary bg-background5 p-3 rounded">
-                <FontAwesomeIcon icon={faUpload} />
+                <Icon icon={faUpload} />
                 Publish to go live
               </div>
             ) : (
               <div className="flex items-center gap-2 text-sm text-green-600 bg-background5 p-3 rounded">
-                <FontAwesomeIcon icon={faCheck} />
+                <Icon icon={faCheck} />
                 Connected{installedVersion ? ` · ${installedVersion}` : ''}
               </div>
             )}

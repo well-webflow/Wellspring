@@ -1,4 +1,4 @@
-import { faEllipsis } from '@fortawesome/free-solid-svg-icons';
+import faEllipsis from '../../../icons/ellipsis.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import PaginationScreen from '../components/modules/PaginationScreen';
 import {

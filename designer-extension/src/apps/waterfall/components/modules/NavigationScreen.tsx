@@ -2,8 +2,10 @@ import SelectedElement from '../../../../components/SelectedElement';
 import Card from '../../../../components/UI/Card';
 import { Heading } from '../../../../components/Typography';
 import { convertElementToNextButton, convertElementToPrevButton, createNavigation } from '../../lib/waterfallElements';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowsLeftRight, faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { Icon } from '../../../../components/UI/Icon';
+import faArrowsLeftRight from '../../../../icons/arrows-left-right.svg?icon';
+import faChevronLeft from '../../../../icons/chevron-left.svg?icon';
+import faChevronRight from '../../../../icons/chevron-right.svg?icon';
 
 export default function NavigationScreen() {
   return (
@@ -13,7 +15,7 @@ export default function NavigationScreen() {
           Create
         </Heading>
         <Card onClick={createNavigation} className="flex flex-col text-center">
-          <FontAwesomeIcon icon={faArrowsLeftRight} className="mb-2 text-primary" size="1x" />
+          <Icon icon={faArrowsLeftRight} className="mb-2 text-primary" size="1x" />
           Navigation
         </Card>
       </div>
@@ -26,11 +28,11 @@ export default function NavigationScreen() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Card onClick={convertElementToPrevButton} className="flex flex-col text-center">
-            <FontAwesomeIcon icon={faChevronLeft} className="mb-2 text-primary" size="1x" />
+            <Icon icon={faChevronLeft} className="mb-2 text-primary" size="1x" />
             Previous Button
           </Card>
           <Card onClick={convertElementToNextButton} className="flex flex-col text-center">
-            <FontAwesomeIcon icon={faChevronRight} className="mb-2 text-primary" size="1x" />
+            <Icon icon={faChevronRight} className="mb-2 text-primary" size="1x" />
             Next Button
           </Card>
         </div>

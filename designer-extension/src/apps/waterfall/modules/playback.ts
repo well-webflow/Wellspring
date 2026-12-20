@@ -1,4 +1,4 @@
-import { faPlay } from '@fortawesome/free-solid-svg-icons';
+import faPlay from '../../../icons/play.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_AUTOPLAY,

@@ -1,5 +1,5 @@
-import { IconProp } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import type { IconDefinition } from './UI/Icon';
+import { Icon } from './UI/Icon';
 import clsx from 'clsx';
 import React from 'react';
 import { useState } from 'react';
@@ -11,7 +11,7 @@ type TabProps = {
   onClick?: () => void;
   label: string;
   children?: React.ReactNode;
-  icon?: IconProp;
+  icon?: IconDefinition;
   className?: string;
   as?: 'button' | 'span';
 };
@@ -34,7 +34,7 @@ export const Tab = ({ label, icon, active, onClick, className, as = 'button', si
 
   const content = (
     <>
-      {icon && <FontAwesomeIcon icon={icon} className="mr-2" />}
+      {icon && <Icon icon={icon} className="mr-2" />}
       {label}
     </>
   );

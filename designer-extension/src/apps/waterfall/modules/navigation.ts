@@ -1,4 +1,4 @@
-import { faArrowsLeftRight } from '@fortawesome/free-solid-svg-icons';
+import faArrowsLeftRight from '../../../icons/arrows-left-right.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import NavigationScreen from '../components/modules/NavigationScreen';
 

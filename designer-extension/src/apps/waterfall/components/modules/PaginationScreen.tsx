@@ -1,4 +1,7 @@
-import { faCircle, faCircleDot, faEllipsis, faSquare } from '@fortawesome/free-solid-svg-icons';
+import faCircle from '../../../../icons/circle.svg?icon';
+import faCircleDot from '../../../../icons/circle-dot.svg?icon';
+import faEllipsis from '../../../../icons/ellipsis.svg?icon';
+import faSquare from '../../../../icons/square.svg?icon';
 import {
   convertElementToPaginationBullet,
   convertElementToPaginationBulletActive,
@@ -6,7 +9,7 @@ import {
   createPagination,
 } from '../../lib/waterfallElements';
 import Card from '../../../../components/UI/Card';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Icon } from '../../../../components/UI/Icon';
 import { Heading } from '../../../../components/Typography';
 import SelectedElement from '../../../../components/SelectedElement';
 
@@ -18,7 +21,7 @@ export default function PaginationScreen() {
           Create
         </Heading>
         <Card onClick={createPagination} className="flex flex-col text-center">
-          <FontAwesomeIcon icon={faEllipsis} className="mb-2 text-primary" size="1x" />
+          <Icon icon={faEllipsis} className="mb-2 text-primary" size="1x" />
           Pagination
         </Card>
       </div>
@@ -31,15 +34,15 @@ export default function PaginationScreen() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Card onClick={convertElementToPaginationContainer} className="flex flex-col text-center">
-            <FontAwesomeIcon icon={faSquare} className="mb-2 text-primary" size="1x" />
+            <Icon icon={faSquare} className="mb-2 text-primary" size="1x" />
             Pagination Container
           </Card>
           <Card onClick={convertElementToPaginationBullet} className="flex flex-col text-center">
-            <FontAwesomeIcon icon={faCircle} className="mb-2 text-primary" size="1x" />
+            <Icon icon={faCircle} className="mb-2 text-primary" size="1x" />
             Pagination Bullet
           </Card>
           <Card onClick={convertElementToPaginationBulletActive} className="flex flex-col text-center">
-            <FontAwesomeIcon icon={faCircleDot} className="mb-2 text-primary" size="1x" />
+            <Icon icon={faCircleDot} className="mb-2 text-primary" size="1x" />
             Pagination Bullet Active
           </Card>
         </div>

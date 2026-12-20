@@ -1,6 +1,19 @@
 @import 'tailwindcss';
-/* Font Awesome icon styles, loaded here instead of injected at runtime (see main.tsx) */
-@import '@fortawesome/fontawesome-svg-core/styles.css';
+
+/* Icons (components/UI/Icon.tsx): an SVG one em tall that sits on the text baseline, as Font
+   Awesome's own stylesheet drew it. In a layer so utility classes on an icon still win. */
+@layer components {
+  .icon {
+    display: inline-block;
+    height: 1em;
+    overflow: visible;
+    vertical-align: -0.125em;
+  }
+  .icon-sm {
+    font-size: 0.875em;
+    vertical-align: -0.07143em;
+  }
+}
 
 @theme {
   --font-*: initial;

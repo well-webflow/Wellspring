@@ -1,4 +1,4 @@
-import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import type { IconDefinition } from './Icon';
 import { useId } from 'react';
 import Button from './Button';
 import { Heading, Paragraph } from '../Typography';

@@ -77,8 +77,42 @@ const buildFlagQuery = (featureFlags?: Record<string, boolean>): string =>
         .map(([key, value]) => `&ff_${value ? 'on' : 'off'}=${key}`)
         .join('');
 
+// Turns `import faCheck from './icons/check.svg?icon'` into { name, width, height, path } for
+// components/UI/Icon.tsx, read from the file at build time. Icons are drawn as React SVG elements,
+// so no SVG markup is ever inserted into the page. Only the viewBox and path data are used: fills
+// are ignored so icons take the text colour, and several paths are joined into one. Built for
+// Font Awesome Free (Solid) downloads; a file without a viewBox or a path fails the build.
+function svgIcons(): Plugin {
+  const QUERY = '?icon';
+  return {
+    name: 'svg-icons',
+    enforce: 'pre',
+    load(id) {
+      if (!id.endsWith(QUERY)) return null;
+      const file = id.slice(0, -QUERY.length);
+      this.addWatchFile(file);
+      const svg = fs.readFileSync(file, 'utf-8').replace(/<!--[\s\S]*?-->/g, '');
+
+      const viewBox = svg.match(/<svg\b[^>]*\bviewBox="([^"]+)"/)?.[1].trim().split(/[\s,]+/).map(Number);
+      if (!viewBox || viewBox.length !== 4 || viewBox.some(Number.isNaN)) {
+        this.error(`${path.basename(file)}: no usable viewBox on <svg>`);
+      }
+      const paths = [...svg.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)].map((m) => m[1].trim());
+      if (paths.length === 0) this.error(`${path.basename(file)}: no <path d="..."> to draw`);
+
+      const icon = {
+        name: path.basename(file, '.svg'),
+        width: viewBox[2],
+        height: viewBox[3],
+        path: paths.join(' '),
+      };
+      return `export default ${JSON.stringify(icon)};`;
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), webflowExtension(), tailwindcss(), productionStylesheet()],
+  plugins: [svgIcons(), react(), webflowExtension(), tailwindcss(), productionStylesheet()],
   server: {
     port: 1337,
   },
@@ -97,11 +131,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom'],
-          fontawesome: [
-            '@fortawesome/fontawesome-svg-core',
-            '@fortawesome/free-solid-svg-icons',
-            '@fortawesome/react-fontawesome',
-          ],
         },
       },
     },

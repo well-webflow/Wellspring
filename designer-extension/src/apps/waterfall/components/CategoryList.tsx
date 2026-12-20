@@ -1,4 +1,4 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Icon } from '../../../components/UI/Icon';
 import Button from '../../../components/UI/Button';
 import { WaterfallCategory } from '../waterfall';
 import { useWaterfall } from '../hooks/WaterfallContext';
@@ -41,7 +41,7 @@ export default function CategoryList({ categories, onCategoryClick }: CategoryLi
             <div className="flex flex-row items-center text-left gap-4">
               {category.icon && (
                 <div className="bg-primary w-8 h-8 rounded-full flex items-center justify-center shrink-0">
-                  <FontAwesomeIcon icon={category.icon} className="text-primary-dark text-[16px]" />
+                  <Icon icon={category.icon} className="text-primary-dark text-[16px]" />
                 </div>
               )}
               <div className="">

@@ -1,4 +1,8 @@
-import { faArrowsTurnRight, faBan, faHandPointer, faICursor, faPersonRunning } from '@fortawesome/free-solid-svg-icons';
+import faArrowsTurnRight from '../../../icons/arrows-turn-right.svg?icon';
+import faBan from '../../../icons/ban.svg?icon';
+import faHandPointer from '../../../icons/hand-pointer.svg?icon';
+import faICursor from '../../../icons/i-cursor.svg?icon';
+import faPersonRunning from '../../../icons/person-running.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_ALLOW_TOUCH_MOVE,

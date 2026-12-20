@@ -1,4 +1,4 @@
-import { faBarsProgress } from '@fortawesome/free-solid-svg-icons';
+import faBarsProgress from '../../../icons/bars-progress.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import ScrollbarScreen from '../components/modules/ScrollbarScreen';
 import {

@@ -1,4 +1,7 @@
-import { faArrowsLeftRight, faArrowsLeftRightToLine, faHashtag, faTable } from '@fortawesome/free-solid-svg-icons';
+import faArrowsLeftRight from '../../../icons/arrows-left-right.svg?icon';
+import faArrowsLeftRightToLine from '../../../icons/arrows-left-right-to-line.svg?icon';
+import faHashtag from '../../../icons/hashtag.svg?icon';
+import faTable from '../../../icons/table.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_AUTO_HEIGHT,

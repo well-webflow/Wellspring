@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { Icon } from './Icon';
+import faChevronLeft from '../../icons/chevron-left.svg?icon';
+import faChevronRight from '../../icons/chevron-right.svg?icon';
 
 interface HistoryNavigationButtonsProps {
   minPath?: string; // Minimum path that prevents going back further
@@ -62,7 +63,7 @@ export default function HistoryNavigationButtons({ minPath }: HistoryNavigationB
             : 'opacity-30 cursor-not-allowed text-text3'
         }`}
       >
-        <FontAwesomeIcon icon={faChevronLeft} className="text-base" />
+        <Icon icon={faChevronLeft} className="text-base" />
       </button>
       <button
         onClick={handleForward}
@@ -75,7 +76,7 @@ export default function HistoryNavigationButtons({ minPath }: HistoryNavigationB
             : 'opacity-30 cursor-not-allowed text-text3'
         }`}
       >
-        <FontAwesomeIcon icon={faChevronRight} className="text-base" />
+        <Icon icon={faChevronRight} className="text-base" />
       </button>
     </div>
   );

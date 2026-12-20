@@ -1,4 +1,4 @@
-import { faRoadSpikes } from '@fortawesome/free-solid-svg-icons';
+import faRoadSpikes from '../../../icons/road-spikes.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_FREE_MODE_ENABLED,

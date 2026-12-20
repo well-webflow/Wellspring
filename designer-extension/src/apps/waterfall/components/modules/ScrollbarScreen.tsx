@@ -1,4 +1,6 @@
-import { faBarsProgress, faGripLines, faSquare } from '@fortawesome/free-solid-svg-icons';
+import faBarsProgress from '../../../../icons/bars-progress.svg?icon';
+import faGripLines from '../../../../icons/grip-lines.svg?icon';
+import faSquare from '../../../../icons/square.svg?icon';
 import {
   convertElementToScrollbarContainer,
   convertElementToScrollbarDrag,
@@ -7,7 +9,7 @@ import {
 import SelectedElement from '../../../../components/SelectedElement';
 import Card from '../../../../components/UI/Card';
 import { Heading } from '../../../../components/Typography';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Icon } from '../../../../components/UI/Icon';
 
 export default function ScrollbarScreen() {
   return (
@@ -17,7 +19,7 @@ export default function ScrollbarScreen() {
           Create
         </Heading>
         <Card onClick={createScrollbar} className="flex flex-col text-center">
-          <FontAwesomeIcon icon={faBarsProgress} className="mb-2 text-primary" size="1x" />
+          <Icon icon={faBarsProgress} className="mb-2 text-primary" size="1x" />
           Scrollbar
         </Card>
       </div>
@@ -30,11 +32,11 @@ export default function ScrollbarScreen() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Card onClick={convertElementToScrollbarContainer} className="flex flex-col text-center">
-            <FontAwesomeIcon icon={faSquare} className="mb-2 text-primary" size="1x" />
+            <Icon icon={faSquare} className="mb-2 text-primary" size="1x" />
             Scrollbar Container
           </Card>
           <Card onClick={convertElementToScrollbarDrag} className="flex flex-col text-center">
-            <FontAwesomeIcon icon={faGripLines} className="mb-2 text-primary" size="1x" />
+            <Icon icon={faGripLines} className="mb-2 text-primary" size="1x" />
             Scrollbar Drag
           </Card>
         </div>

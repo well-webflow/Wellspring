@@ -1,4 +1,4 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Icon } from '../../../components/UI/Icon';
 import { Select } from '../../../components/UI/Select';
 import Tooltip from '../../../components/UI/Tooltip';
 import { WaterfallSetting } from '../waterfall';
@@ -8,7 +8,7 @@ import { BooleanSwitch } from '../../../components/UI/BooleanSwitch';
 import { useWaterfall } from '../hooks/WaterfallContext';
 import { getCascadedBreakpointValue, isBreakpointOverridden } from '../lib/breakpointHelpers';
 import clsx from 'clsx';
-import { faBan } from '@fortawesome/free-solid-svg-icons';
+import faBan from '../../../icons/ban.svg?icon';
 
 export type SettingSize = 'base' | 'lg' | 'full';
 
@@ -160,11 +160,11 @@ export default function Setting({ prop, size, update }: SettingProps) {
         <div className="flex flex-col gap-2 shrink-0">
           <div className="flex flex-row items-center gap-3">
             <div className="flex flex-row items-center gap-3">
-              {prop.icon && <FontAwesomeIcon icon={prop.icon} className="text-primary" />}
+              {prop.icon && <Icon icon={prop.icon} className="text-primary" />}
               <span>{prop.name}</span>
               {isDisabled && (
                 <div className="flex items-center gap-1 text-text2 text-xs">
-                  <FontAwesomeIcon icon={faBan} />
+                  <Icon icon={faBan} />
                 </div>
               )}
               {!isDisabled && <Tooltip content={prop.description} attrName={prop.attr} defaultValue={prop.swiperDefault} />}

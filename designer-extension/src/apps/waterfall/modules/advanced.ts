@@ -1,4 +1,5 @@
-import { faBug, faLock } from '@fortawesome/free-solid-svg-icons';
+import faBug from '../../../icons/bug.svg?icon';
+import faLock from '../../../icons/lock.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_BREAKPOINTS_BASE,

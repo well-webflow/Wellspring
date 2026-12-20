@@ -1,4 +1,4 @@
-import { faPerson } from '@fortawesome/free-solid-svg-icons';
+import faPerson from '../../../icons/person.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_A11Y_CONTAINER_MESSAGE,

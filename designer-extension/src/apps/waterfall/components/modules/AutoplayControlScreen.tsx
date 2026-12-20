@@ -1,4 +1,5 @@
-import { faCirclePause, faCirclePlay, faPlayCircle } from '@fortawesome/free-solid-svg-icons';
+import faCirclePause from '../../../../icons/circle-pause.svg?icon';
+import faCirclePlay from '../../../../icons/circle-play.svg?icon';
 import {
   convertElementToAutoplayButton,
   convertElementToAutoplayPauseIcon,
@@ -6,7 +7,7 @@ import {
   createAutoplayControl,
 } from '../../lib/waterfallElements';
 import Card from '../../../../components/UI/Card';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Icon } from '../../../../components/UI/Icon';
 import SelectedElement from '../../../../components/SelectedElement';
 import { Heading } from '../../../../components/Typography';
 
@@ -18,7 +19,7 @@ export default function AutoplayControlScreen() {
           Create
         </Heading>
         <Card onClick={createAutoplayControl} className="flex flex-col text-center">
-          <FontAwesomeIcon icon={faPlayCircle} className="mb-2 text-primary" size="1x" />
+          <Icon icon={faCirclePlay} className="mb-2 text-primary" size="1x" />
           Autoplay Button
         </Card>
       </div>
@@ -31,15 +32,15 @@ export default function AutoplayControlScreen() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <Card onClick={convertElementToAutoplayButton} className="flex flex-col text-center">
-            <FontAwesomeIcon icon={faPlayCircle} className="mb-2 text-primary" size="1x" />
+            <Icon icon={faCirclePlay} className="mb-2 text-primary" size="1x" />
             Autoplay Button
           </Card>
           <Card onClick={convertElementToAutoplayPlayIcon} className="flex flex-col text-center">
-            <FontAwesomeIcon icon={faCirclePlay} className="mb-2 text-primary" size="1x" />
+            <Icon icon={faCirclePlay} className="mb-2 text-primary" size="1x" />
             Play Icon
           </Card>
           <Card onClick={convertElementToAutoplayPauseIcon} className="flex flex-col text-center">
-            <FontAwesomeIcon icon={faCirclePause} className="mb-2 text-primary" size="1x" />
+            <Icon icon={faCirclePause} className="mb-2 text-primary" size="1x" />
             Pause Icon
           </Card>
         </div>

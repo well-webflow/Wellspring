@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faQuestionCircle } from '@fortawesome/free-solid-svg-icons';
+import { Icon } from './Icon';
+import faCircleQuestion from '../../icons/circle-question.svg?icon';
 
 interface TooltipProps {
   content: string;
@@ -44,7 +44,7 @@ function Tooltip({ content, defaultValue, attrName, position = 'right' }: Toolti
         onBlur={() => setVisible(false)}
         onKeyDown={(e) => e.key === 'Escape' && setVisible(false)}
       >
-        <FontAwesomeIcon icon={faQuestionCircle} />
+        <Icon icon={faCircleQuestion} />
       </button>
       {/* Always rendered (hidden when closed) so aria-describedby can always find the text */}
       <div

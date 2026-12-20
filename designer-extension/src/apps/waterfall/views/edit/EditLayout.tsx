@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router';
 import Button from '../../../../components/UI/Button';
-import { faArrowsRotate, faSave } from '@fortawesome/free-solid-svg-icons';
+import faArrowsRotate from '../../../../icons/arrows-rotate.svg?icon';
+import faFloppyDisk from '../../../../icons/floppy-disk.svg?icon';
 import { useWaterfall } from '../../hooks/WaterfallContext';
 import { Toolbar } from '../../../../components/UI/Toolbar';
 import { Input } from '../../../../components/UI/Input';
@@ -36,7 +37,7 @@ export default function EditLayout() {
           />
           <Button
             size="sm"
-            icon={faSave}
+            icon={faFloppyDisk}
             onClick={saveWaterfall}
             color="primary"
             tooltip="Save changes"

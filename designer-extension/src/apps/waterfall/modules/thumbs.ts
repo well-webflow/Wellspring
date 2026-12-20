@@ -1,4 +1,4 @@
-import { faFileImage } from '@fortawesome/free-solid-svg-icons';
+import faFileImage from '../../../icons/file-image.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_THUMBS_AUTO_SCROLL_OFFSET,

@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { Icon } from './Icon';
+import type { IconDefinition } from './Icon';
 
 interface NavigationLinkProps {
   to: string;
@@ -24,7 +24,7 @@ export default function NavigationLink({
 
   return (
     <Link to={to} onClick={onClick} className={className} target={target} rel={rel}>
-      {icon && <FontAwesomeIcon icon={icon} size="sm" />}
+      {icon && <Icon icon={icon} size="sm" />}
       {children}
     </Link>
   );

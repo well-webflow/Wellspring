@@ -1,4 +1,4 @@
-import { faEye } from '@fortawesome/free-solid-svg-icons';
+import faEye from '../../../icons/eye.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_OBSERVE_SLIDE_CHILDREN,

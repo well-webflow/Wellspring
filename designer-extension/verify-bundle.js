@@ -64,6 +64,9 @@ if (failures.length === 0) {
     // from coming back with the next dependency that styles itself at runtime.
     [/insertRule/, 'runtime style injection (insertRule)'],
     [/styled-components/, 'the styled-components runtime'],
+    // fontawesome-svg-core writes a <style> into the page from code that ships even with
+    // autoAddCss off, and review flags it. Icons are drawn by components/UI/Icon.tsx instead.
+    [/createElement\(["']style["']\)/, 'a runtime <style> element'],
   ];
   for (const f of [...codeFiles, ...files.filter((f) => f.endsWith('.html'))]) {
     const text = read(BUNDLE, f);

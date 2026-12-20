@@ -1,5 +1,5 @@
 import { FormEventHandler } from 'react';
-import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import type { IconDefinition } from '../../components/UI/Icon';
 import { BreakpointObject, Breakpoints } from '../../utils/breakpoints';
 
 export type EditMode = 'new' | 'edit' | 'view';

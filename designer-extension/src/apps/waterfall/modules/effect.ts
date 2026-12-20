@@ -1,4 +1,4 @@
-import { faBolt } from '@fortawesome/free-solid-svg-icons';
+import faBolt from '../../../icons/bolt.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import ParallaxScreen from '../components/modules/ParallaxScreen';
 import {

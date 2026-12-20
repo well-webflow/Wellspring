@@ -1,7 +1,7 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Icon } from '../../../components/UI/Icon';
 import Card from '../../../components/UI/Card';
 import { WaterfallContentType } from '../waterfall';
-import { faPencil } from '@fortawesome/free-solid-svg-icons';
+import faPencil from '../../../icons/pencil.svg?icon';
 import Tooltip from '../../../components/UI/Tooltip';
 
 interface ContentTypeSettingProps {
@@ -16,7 +16,7 @@ export default function ContentTypeSetting({ value, onChange }: ContentTypeSetti
         <div className="flex flex-col gap-2 shrink-0">
           <div className="flex flex-row items-center gap-3">
             <div className="flex flex-row items-center gap-3">
-              <FontAwesomeIcon icon={faPencil} className="text-primary" />
+              <Icon icon={faPencil} className="text-primary" />
               <span>Content Type</span>
               <Tooltip content="Choose how your waterfall will be populated with content" />
             </div>

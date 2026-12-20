@@ -1,4 +1,4 @@
-import { faGamepad } from '@fortawesome/free-solid-svg-icons';
+import faGamepad from '../../../icons/gamepad.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import { ATTR_CONTROLLER_CONTROL, ATTR_CONTROLLER_BY, ATTR_CONTROLLER_INVERSE } from 'well-waterfall/attributes';
 

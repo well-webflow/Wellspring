@@ -1,4 +1,4 @@
-import { faKeyboard } from '@fortawesome/free-solid-svg-icons';
+import faKeyboard from '../../../icons/keyboard.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_KEYBOARD_ENABLED,

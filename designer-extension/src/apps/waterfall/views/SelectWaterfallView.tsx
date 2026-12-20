@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import Card from '../../../components/UI/Card';
 import { Heading } from '../../../components/Typography';
-import { faRotateRight } from '@fortawesome/free-solid-svg-icons';
+import faRotateRight from '../../../icons/rotate-right.svg?icon';
 import { useWaterfall } from '../hooks/WaterfallContext';
 import Button from '../../../components/UI/Button';
 import { useNavigate } from 'react-router';

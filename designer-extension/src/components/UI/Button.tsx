@@ -1,5 +1,5 @@
-import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import type { IconDefinition } from './Icon';
+import { Icon } from './Icon';
 import clsx from 'clsx';
 import { ButtonHTMLAttributes, useId } from 'react';
 import { twMerge } from 'tailwind-merge';
@@ -80,7 +80,7 @@ export default function Button({
         onClick={explainDisabled ? (e) => e.preventDefault() : onClick}
         {...props}
       >
-        {icon && <FontAwesomeIcon icon={icon} />}
+        {icon && <Icon icon={icon} />}
         {children}
       </button>
       {/* The CSS label isn't reliably read by screen readers, so describe the button with real text */}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { faSpinner, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import faSpinner from '../../../icons/spinner.svg?icon';
+import faTriangleExclamation from '../../../icons/triangle-exclamation.svg?icon';
+import { Icon } from '../../../components/UI/Icon';
 import { fetchReleases, type Release } from '../../../lib/api';
 import { Heading, Paragraph } from '../../../components/Typography';
 
@@ -45,7 +46,7 @@ export default function Changelog({ installedVersion }: { installedVersion: stri
   if (releases === null) {
     return (
       <div className="flex items-center gap-2 text-sm text-text2">
-        <FontAwesomeIcon icon={faSpinner} className="animate-spin" />
+        <Icon icon={faSpinner} className="animate-spin" />
         Loading changelog...
       </div>
     );
@@ -69,7 +70,7 @@ export default function Changelog({ installedVersion }: { installedVersion: stri
 
             {release.breaking && (
               <span className="flex items-center gap-1 text-xs text-red-400 bg-background5 px-2 py-0.5 rounded">
-                <FontAwesomeIcon icon={faTriangleExclamation} />
+                <Icon icon={faTriangleExclamation} />
                 Breaking
               </span>
             )}

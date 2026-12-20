@@ -9,3 +9,9 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+// Icon files in src/icons, read at build time by the svgIcons plugin in vite.config.ts.
+declare module '*.svg?icon' {
+  const icon: import('./components/UI/Icon').IconDefinition;
+  export default icon;
+}

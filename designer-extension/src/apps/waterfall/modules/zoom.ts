@@ -1,4 +1,4 @@
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import faMagnifyingGlass from '../../../icons/magnifying-glass.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_ZOOM_CONTAINER_CLASS,

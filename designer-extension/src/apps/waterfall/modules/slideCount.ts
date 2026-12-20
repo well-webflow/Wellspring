@@ -1,4 +1,4 @@
-import { faHashtag } from '@fortawesome/free-solid-svg-icons';
+import faHashtag from '../../../icons/hashtag.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import SlideCountScreen from '../components/modules/SlideCountScreen';
 

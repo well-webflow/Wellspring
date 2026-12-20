@@ -1,4 +1,4 @@
-import { faRotateRight } from '@fortawesome/free-solid-svg-icons';
+import faRotateRight from '../../../icons/rotate-right.svg?icon';
 import { WaterfallCategory } from '../waterfall';
 import {
   ATTR_HASH_NAVIGATION_REPLACE_STATE,
