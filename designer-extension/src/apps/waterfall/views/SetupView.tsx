@@ -194,10 +194,9 @@ export default function SetupView() {
             onCancel={cancelUpdate}
             busy={isInstalling}
           >
-            This update contains breaking changes. Attribute names changed, and Waterfall ignores names it no longer
-            recognises, so sliders built on the older version will fall back to their default settings until their
-            attributes are updated. The changelog below lists what changed. Publish your site afterwards to make the
-            update live.
+            This update contains breaking changes, so sliders built on the older version may behave differently until
+            they are updated. The changelog below lists what changed. Publish your site afterwards to make the update
+            live.
           </ConfirmPanel>
         )}
 
@@ -241,17 +240,15 @@ export default function SetupView() {
 
         {updateKind === 'breaking' && (
           <Paragraph size="sm" className="text-text2 mt-3">
-            This site runs Waterfall {installedVersion}, and {latestVersion} contains breaking changes. Waterfall
-            ignores attribute names it no longer recognises, so sliders built on the older version keep working but fall
-            back to their default settings until their attributes are updated. The changelog below marks what changed —
-            review it before updating.
+            This site runs Waterfall {installedVersion}, and {latestVersion} contains breaking changes that can change
+            how existing sliders behave. The changelog below marks what changed — review it before updating.
           </Paragraph>
         )}
 
         {updateKind === 'routine' && (
           <Paragraph size="sm" className="text-text2 mt-3">
-            Waterfall {latestVersion} is available. The changelog below lists what changed since {installedVersion}.
-            Updating replaces the script on your site; publish afterwards to make it live.
+            Waterfall {latestVersion} is available. Updating replaces the script on your site; publish afterwards to
+            make it live.
           </Paragraph>
         )}
 
@@ -261,9 +258,6 @@ export default function SetupView() {
           </Paragraph>
         )}
 
-        <Heading level={4} className="mb-3">
-          Changelog
-        </Heading>
         <Changelog installedVersion={installedVersion} />
       </div>
     </ErrorBoundary>

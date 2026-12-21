@@ -42,34 +42,9 @@ export interface Release {
 export const RELEASES: Release[] = [
 	// Add newest-first. An entry here is what makes an upgrade report as breaking; a hop
 	// that crosses no listed release reads as routine.
-	{
-		version: '1.7.2',
-		date: '2026-12-20',
-		summary: 'Maintenance release: no change to how sliders work.',
-		changes: ['Installs with a stronger (SHA-384) integrity check on the Waterfall script.'],
-	},
-	{
-		version: '1.7.1',
-		date: '2026-12-20',
-		summary: 'Works on sites with a strict Content Security Policy, and slide manipulation reaches every slider.',
-		changes: [
-			"Swiper's styles now load as a separate stylesheet (well-waterfall.css) with its own integrity hash, instead of being written into the page.",
-			'Slides added with wtf-append-slide, wtf-prepend-slide and wtf-add-slide now reach every slider, including the only or last one on a page.',
-			'Added slides are inserted directly rather than rebuilt from HTML.',
-		],
-	},
-	{
-		version: '1.7.0',
-		date: '2026-12-04',
-		breaking: true,
-		summary: 'Every attribute prefix changed from waterfall- to wtf-.',
-		changes: [
-			'The attribute naming a slider is now wtf-instance instead of waterfall.',
-			'Control elements use wtf-el instead of waterfall-el.',
-			'Every setting follows the same rule: waterfall-loop is now wtf-loop, and so on.',
-			'Old attributes are ignored rather than translated, so any setting left on the old name falls back to its default.',
-		],
-	},
+	//
+	// Empty until the app launches: nothing before launch ever reached a user, so there is
+	// nothing to report, and the extension hides its changelog while this list is empty.
 ];
 
 export type UpdateKind = 'none' | 'routine' | 'breaking';

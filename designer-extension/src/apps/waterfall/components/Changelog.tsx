@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import faSpinner from '../../../icons/spinner.svg?icon';
 import faTriangleExclamation from '../../../icons/triangle-exclamation.svg?icon';
 import { Icon } from '../../../components/UI/Icon';
@@ -11,6 +11,8 @@ import { Heading, Paragraph } from '../../../components/Typography';
  * The list comes from the Worker rather than the bundle, so a new release — and in
  * particular a breaking one — reaches users on a deploy, without shipping a new
  * version of this extension through App review.
+ *
+ * Renders its own heading, so the whole section disappears when there is nothing to list.
  */
 export default function Changelog({ installedVersion }: { installedVersion: string | null }) {
   const [releases, setReleases] = useState<Release[] | null>(null);
@@ -33,10 +35,19 @@ export default function Changelog({ installedVersion }: { installedVersion: stri
     };
   }, []);
 
+  const section = (content: ReactNode) => (
+    <div>
+      <Heading level={4} className="mb-3">
+        Changelog
+      </Heading>
+      {content}
+    </div>
+  );
+
   // The changelog is reference material, so a failure to load it is reported quietly
   // and never blocks the rest of Setup.
   if (failed) {
-    return (
+    return section(
       <Paragraph size="sm" className="text-text2">
         The changelog couldn&apos;t be loaded right now.
       </Paragraph>
@@ -44,7 +55,7 @@ export default function Changelog({ installedVersion }: { installedVersion: stri
   }
 
   if (releases === null) {
-    return (
+    return section(
       <div className="flex items-center gap-2 text-sm text-text2">
         <Icon icon={faSpinner} className="animate-spin" />
         Loading changelog...
@@ -52,15 +63,9 @@ export default function Changelog({ installedVersion }: { installedVersion: stri
     );
   }
 
-  if (releases.length === 0) {
-    return (
-      <Paragraph size="sm" className="text-text2">
-        No releases have been published yet.
-      </Paragraph>
-    );
-  }
+  if (releases.length === 0) return null;
 
-  return (
+  return section(
     <ol className="flex flex-col gap-3">
       {releases.map((release) => (
         <li key={release.version} className="bg-background2 rounded-lg p-3">

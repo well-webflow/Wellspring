@@ -122,24 +122,13 @@ describe('status', () => {
 		});
 	});
 
-	it('flags a site behind the pin as breaking across the 1.7.0 rename', async () => {
-		// 1.7.0 renamed every attribute prefix to wtf-, so any site on an older version
-		// crosses a breaking release on the way to the pin and has to be warned.
+	it('reports a routine update for a site behind the pin', async () => {
+		// The shipped history is empty until launch, so a site on an older build is offered
+		// the update without a breaking warning and with nothing to list.
 		const body = await statusWithVersion('1.5.1');
 
-		expect(body).toMatchObject({ installed: true, installedVersion: '1.5.1', updateKind: 'breaking' });
-		expect(body.updateReleases).toMatchObject([{ version: '1.7.2' }, { version: '1.7.1' }, { version: '1.7.0', breaking: true }]);
-	});
-
-	it('reports a routine update from 1.7.0', async () => {
-		// 1.7.1 changes how the stylesheet loads and 1.7.2 only the pin's hash, not any attribute
-		// or default, so a site already past the rename updates without a breaking warning.
-		const body = await statusWithVersion('1.7.0');
-
-		expect(body).toMatchObject({ installed: true, installedVersion: '1.7.0', updateKind: 'routine' });
-		const releases = body.updateReleases as Array<{ version: string; breaking?: boolean }>;
-		expect(releases.map((r) => r.version)).toEqual(['1.7.2', '1.7.1']);
-		expect(releases.some((r) => r.breaking)).toBe(false);
+		expect(body).toMatchObject({ installed: true, installedVersion: '1.5.1', updateKind: 'routine' });
+		expect(body.updateReleases).toEqual([]);
 	});
 
 	// The kind and the list come from the release history, so these cover the logic against
