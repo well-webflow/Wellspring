@@ -78,7 +78,7 @@ export function getFormFieldClasses(
 
   return twMerge(
     clsx(
-      'border-2 border-border1 rounded-xs overflow-hidden',
+      'border-2 border-border1 rounded-md overflow-hidden',
       heightClasses[height],
       baseClasses,
       className

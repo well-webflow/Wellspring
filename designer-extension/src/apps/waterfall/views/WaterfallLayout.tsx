@@ -59,7 +59,7 @@ function WaterfallSidebar() {
         <NavLink
           to="/waterfall"
           end
-          className="w-full rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
+          className="w-full rounded-md focus-visible:outline-2 focus-visible:outline-primary"
         >
           {({ isActive }) => (
             <Tab
@@ -74,7 +74,7 @@ function WaterfallSidebar() {
 
         <NavLink
           to="/waterfall/select"
-          className="w-full rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
+          className="w-full rounded-md focus-visible:outline-2 focus-visible:outline-primary"
         >
           {({ isActive }) => (
             <Tab
@@ -89,7 +89,7 @@ function WaterfallSidebar() {
 
         <NavLink
           to="/waterfall/setup"
-          className="w-full rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
+          className="w-full rounded-md focus-visible:outline-2 focus-visible:outline-primary"
         >
           {({ isActive }) => (
             <Tab as="span" label="Setup" icon={faGear} active={isActive} className="w-full text-left" />

@@ -46,20 +46,20 @@ export default function Changelog({ installedVersion }: { installedVersion: stri
       </Heading>
       <ol className="flex flex-col gap-3">
         {releases.map((release) => (
-          <li key={release.version} className="bg-background2 rounded-lg p-3">
+          <li key={release.version} className="bg-background2 rounded-md p-3">
             <div className="flex flex-row flex-wrap items-center gap-2 mb-1">
               <Heading level={5}>{release.version}</Heading>
               <span className="text-xs text-text3">{release.date}</span>
 
               {release.breaking && (
-                <span className="flex items-center gap-1 text-xs text-red-400 bg-background5 px-2 py-0.5 rounded">
+                <span className="flex items-center gap-1 text-xs text-red-400 bg-background5 px-2 py-0.5 rounded-md">
                   <Icon icon={faTriangleExclamation} />
                   Breaking
                 </span>
               )}
 
               {release.version === installedVersion && (
-                <span className="text-xs text-green-600 bg-background5 px-2 py-0.5 rounded">On this site</span>
+                <span className="text-xs text-green-600 bg-background5 px-2 py-0.5 rounded-md">On this site</span>
               )}
             </div>
 

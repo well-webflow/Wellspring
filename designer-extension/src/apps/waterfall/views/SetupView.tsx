@@ -93,38 +93,38 @@ export default function SetupView() {
   return (
     <ErrorBoundary>
       <div className="p-3 flex flex-col gap-5 w-full min-w-0 shrink-0 overflow-x-hidden">
-        <div className="bg-background2 px-2 py-1 rounded-lg flex flex-row justify-between items-center">
+        <div className="bg-background2 px-2 py-1 rounded-md flex flex-row justify-between items-center">
           <div className="flex flex-row gap-2">
             <Heading level={4} className="">
               Install
             </Heading>
             {isAuthorized === null ? (
-              <div className="flex items-center gap-2 text-sm text-text2 bg-background5 p-3 rounded">
+              <div className="flex items-center gap-2 text-sm text-text2 bg-background5 p-3 rounded-md">
                 <Icon icon={faSpinner} className="animate-spin" />
                 Checking Authorization...
               </div>
             ) : !isAuthorized || !isCodeInstalled ? (
-              <div className="flex items-center gap-2 text-sm text-red-400 bg-background5 p-3 rounded">
+              <div className="flex items-center gap-2 text-sm text-red-400 bg-background5 p-3 rounded-md">
                 <Icon icon={faCircleInfo} />
                 Complete Setup
               </div>
             ) : updateKind === 'breaking' ? (
-              <div className="flex items-center gap-2 text-sm text-red-400 bg-background5 p-3 rounded">
+              <div className="flex items-center gap-2 text-sm text-red-400 bg-background5 p-3 rounded-md">
                 <Icon icon={faTriangleExclamation} />
                 Update needs review
               </div>
             ) : updateKind === 'routine' ? (
-              <div className="flex items-center gap-2 text-sm text-primary bg-background5 p-3 rounded">
+              <div className="flex items-center gap-2 text-sm text-primary bg-background5 p-3 rounded-md">
                 <Icon icon={faArrowUp} />
                 Update available
               </div>
             ) : pendingPublish ? (
-              <div className="flex items-center gap-2 text-sm text-primary bg-background5 p-3 rounded">
+              <div className="flex items-center gap-2 text-sm text-primary bg-background5 p-3 rounded-md">
                 <Icon icon={faUpload} />
                 Publish to go live
               </div>
             ) : (
-              <div className="flex items-center gap-2 text-sm text-green-600 bg-background5 p-3 rounded">
+              <div className="flex items-center gap-2 text-sm text-green-600 bg-background5 p-3 rounded-md">
                 <Icon icon={faCheck} />
                 Connected{installedVersion ? ` · ${installedVersion}` : ''}
               </div>

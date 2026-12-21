@@ -51,7 +51,7 @@ export default function ConfirmPanel({
         e.stopPropagation();
         onCancel();
       }}
-      className="bg-background2 border border-border2 rounded-lg p-3 mt-3"
+      className="bg-background2 border border-border2 rounded-md p-3 mt-3"
     >
       <Heading level={5} id={titleId} className="mb-2">
         {title}

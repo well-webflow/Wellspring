@@ -36,7 +36,7 @@ export function Select({
     <div className={containerClasses} style={containerStyle}>
       <select
         ref={targetRef as React.RefObject<HTMLSelectElement>}
-        className="bg-background1 text-action-primary-text rounded-xs w-full h-full px-1"
+        className="bg-background1 text-action-primary-text w-full h-full px-1"
         value={value}
         {...props}
       >

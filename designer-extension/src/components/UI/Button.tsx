@@ -60,13 +60,13 @@ export default function Button({
                 color === 'secondary' && !disabled,
             },
             {
-              'px-2 h-7 text-sm rounded-xs ': size === 'sm',
+              'px-2 h-7 text-sm rounded-md ': size === 'sm',
               'px-3 h-14 text-base': size === 'md',
               'px-5 h-16 text-lg': size === 'lg',
             },
             { 'h-full text-center': fillHeight },
             { 'w-full text-center': fillWidth },
-            'rounded-xs flex flex-row gap-2 items-center shadow-xs transition',
+            'rounded-md flex flex-row gap-2 items-center shadow-xs transition',
             disabled ? 'cursor-not-allowed opacity-70' : 'cursor-pointer',
             className
           )

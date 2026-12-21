@@ -11,7 +11,7 @@ export default function BreakpointSelector() {
       <button
         onClick={() => setActiveBreakpoint(null)}
         className={clsx(
-          'px-1 py-1 rounded text-sm font-medium transition-colors flex items-center gap-2',
+          'px-1 py-1 rounded-md text-sm font-medium transition-colors flex items-center gap-2',
           activeBreakpoint === null ? 'bg-action-primary-background text-white' : 'bg-bg2 text-text1 hover:bg-bg3'
         )}
         title="Base (All Breakpoints)"
@@ -29,7 +29,7 @@ export default function BreakpointSelector() {
             key={breakpoint}
             onClick={() => setActiveBreakpoint(breakpoint)}
             className={clsx(
-              'px-1 py-1 rounded text-sm font-medium transition-colors flex items-center justify-center',
+              'px-1 py-1 rounded-md text-sm font-medium transition-colors flex items-center justify-center',
               isActive ? 'bg-action-primary-background text-white' : 'bg-bg2 text-text1 hover:bg-bg3'
             )}
             title={`${config.displayName} - ${config.size}`}

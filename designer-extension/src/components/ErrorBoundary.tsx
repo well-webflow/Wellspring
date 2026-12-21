@@ -60,14 +60,14 @@ function DefaultErrorFallback({ error }: DefaultErrorFallbackProps) {
           An unexpected error occurred. Don't worry, your work is safe.
         </p>
         {error && (
-          <details className="text-left text-xs bg-bg2 p-3 rounded border border-border1">
+          <details className="text-left text-xs bg-bg2 p-3 rounded-md border border-border1">
             <summary className="cursor-pointer font-medium text-text2 mb-2">Error details</summary>
             <pre className="overflow-auto text-red-600">{error.message}</pre>
           </details>
         )}
         <button
           onClick={() => window.location.reload()}
-          className="px-4 py-2 bg-primary text-primary-dark rounded hover:opacity-90 transition-opacity"
+          className="px-4 py-2 bg-primary text-primary-dark rounded-md hover:opacity-90 transition-opacity"
         >
           Reload Extension
         </button>

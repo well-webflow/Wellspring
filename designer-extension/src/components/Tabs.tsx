@@ -25,7 +25,7 @@ type TabsProps = {
 export const Tab = ({ label, icon, active, onClick, className, as = 'button', size = 'lg' }: TabProps) => {
   const tabStyles = twMerge(
     clsx(
-      'cursor-pointer rounded-sm flex flex-row items-center',
+      'cursor-pointer rounded-md flex flex-row items-center',
       size === 'sm' ? 'text-sm py-0.5 px-1.5' : 'text-base py-1 px-2',
       active ? 'bg-white text-black hover:text-black font-semibold' : 'bg-none hover:bg-background2 text-text1'
     ),

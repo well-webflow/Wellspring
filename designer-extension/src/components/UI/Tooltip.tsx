@@ -51,7 +51,7 @@ function Tooltip({ content, defaultValue, attrName, position = 'right' }: Toolti
         id={tooltipId}
         role="tooltip"
         hidden={!visible}
-        className={`absolute z-10 bg-gray-900 text-white text-sm py-2 px-2 rounded-sm shadow-lg whitespace-normal max-w-xs w-max transition-opacity duration-200 ease-in-out opacity-100 ${positionClasses[position]}`}
+        className={`absolute z-10 bg-gray-900 text-white text-sm py-2 px-2 rounded-md shadow-lg whitespace-normal max-w-xs w-max transition-opacity duration-200 ease-in-out opacity-100 ${positionClasses[position]}`}
       >
         {/* Triangle */}
         <div className={`absolute ${arrowClasses[position]}`} />

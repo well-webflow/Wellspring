@@ -32,7 +32,7 @@ export default function HomeView() {
               <div className="flex flex-col gap-2">
                 <Link to="/waterfall" onClick={() => changeActiveApp('Waterfall')}>
                   <Card size="sm" className="flex items-center gap-3">
-                    <img src={waterfallIcon} alt="Waterfall App" className="rounded-sm h-12 w-12" />
+                    <img src={waterfallIcon} alt="Waterfall App" className="rounded-md h-12 w-12" />
                     <div className="">
                       <Heading level={5}>Waterfall</Heading>
                       <Paragraph size="sm" className="text-text2 mb-0">
@@ -105,7 +105,7 @@ export function WellflowHeader() {
               icon={location.pathname !== '/' ? faChevronLeft : undefined}
             >
               <span className="flex items-center gap-2 text-base font-bold text-text1 ml-2 pl-2 border-l-2 border-border1">
-                <img src={appIcon} alt="Waterfall App" className="rounded-sm h-6 w-6" />
+                <img src={appIcon} alt="Waterfall App" className="rounded-md h-6 w-6" />
                 {activeApp.name}
               </span>
             </NavigationLink>
